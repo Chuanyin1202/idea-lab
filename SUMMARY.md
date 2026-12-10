@@ -247,7 +247,6 @@
 | 2026-07-25 | [Offpage](ideas/2026-07-25-offpage/PRD.md) | saas | content, marketing, automation, b2b |
 | 2026-07-26 | [SafeRoom](ideas/2026-07-26-saferoom/PRD.md) | saas | ai, automation, development, security |
 | 2026-07-27 | [Lullalog](ideas/2026-07-27-lullalog/PRD.md) | healthtech | baby tracking, voice recognition, parenting, privacy, analytics |
-| 2026-07-28 | [Lullalog](ideas/2026-07-28-lullalog/PRD.md) | healthtech | baby, tracking, voice, automation, privacy |
 | 2026-07-28 | [ClientTrust](ideas/2026-07-28-clienttrust/PRD.md) | marketplace | freelancing, trust, reputation, b2b |
 | 2026-07-29 | [First Customer Agency](ideas/2026-07-29-first-customer-agency/PRD.md) | marketplace | customer acquisition, b2b, saas, automation |
 | 2026-07-30 | [Chatbot Improvement Agent](ideas/2026-07-30-chatbot-improvement-agent/PRD.md) | ai | chatbot, automation, b2b, analytics |

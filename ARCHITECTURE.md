@@ -94,7 +94,7 @@ idea-lab/
   * `SUMMARY.md`
 * 不得自動修改：
   * `projects/**`
-* 若當日目錄已存在則跳過（避免重複生成）
+* 以 `meta.json` 的 `email_id` 判斷信件是否已收錄；同日同標題的資料夾已存在時，加上信件 ID 另存
 
 ---
 
@@ -181,9 +181,8 @@ on:
 
 * 認證方式：OAuth 2.0 with Service Account
 * 搜尋條件：
-  * `from:ideas@ideabrowser.com`
-  * `subject:"Idea of the Day"`
-  * `after:{yesterday}`
+  * `from:notifications@mail.ideabrowser.com`（2026-07-28 起標題不固定，不再比對 subject）
+  * `after:{3 天前}`
 
 ### LLM PRD 生成
 

@@ -7,8 +7,7 @@
 ```
 IdeaBrowser 每日信件（trigger）
     ↓ (Gmail API)
-抓取 IdeaBrowser 首頁完整內容
-    ↓ (BeautifulSoup)
+取出信件內的「IDEA OF THE DAY」段落
 OpenAI gpt-4o-mini 生成 PRD
     ↓
 自動 commit & push 到 GitHub
@@ -207,10 +206,10 @@ claude "根據 ../../ideas/2025-11-07-esports-tourneyflow/PRD.md 建立 Next.js 
 
 ### 工作流程
 
-1. **檢查重複**: 檢查今天是否已處理過（避免浪費 API）
-2. **Email Trigger**: 搜尋 IdeaBrowser 每日信件（作為觸發信號）
-3. **抓取首頁**: 使用 BeautifulSoup 抓取 https://www.ideabrowser.com/ 完整內容
-4. **生成 PRD**: OpenAI 閱讀完整內容後生成 PRD（包含自動分類）
+1. **搜尋信件**: 只用寄件者搜尋最近 3 天的 IdeaBrowser 信件（2026-07-28 起標題不再固定含 "Idea of the Day"）
+2. **檢查重複**: 以 `ideas/*/meta.json` 的 `email_id` 排除已收錄的信
+3. **取出段落**: 先切掉頁尾，再從「IDEA OF THE DAY」開始取點子內容；沒有這段的信略過，3 天內都沒有則執行失敗
+4. **生成 PRD**: OpenAI 依點子段落生成 PRD（包含自動分類）
 5. **寫入檔案**: 儲存 PRD.md 和 meta.json
 6. **Git 操作**: 自動 commit 並 push 到 GitHub
 
@@ -222,17 +221,14 @@ claude "根據 ../../ideas/2025-11-07-esports-tourneyflow/PRD.md 建立 Next.js 
 - **搜尋條件**:
   ```python
   from:notifications@mail.ideabrowser.com
-  subject:"Idea of the Day"
-  after:2025/11/09
+  after:{3 天前}
   ```
 
-### 網頁抓取
+### 補收舊信
 
-- **工具**: BeautifulSoup + lxml
-- **目標**: https://www.ideabrowser.com/
-- **選擇器**: `#main-wrapper`, `#first-section`, `<article>`, `<main>`
-- **清理**: 移除 script, style, nav, footer, header
-- **平均長度**: 6000+ 字元
+```bash
+python scripts/ingest_idea.py --since 2026/07/28 --before 2026/12/09
+```
 
 ### OpenAI API
 
@@ -241,7 +237,7 @@ claude "根據 ../../ideas/2025-11-07-esports-tourneyflow/PRD.md 建立 Next.js 
 - **Max Tokens**: 4000
 - **成本**: 約 $0.015/request，每月 < $1
 - **自動分類**: 要求在 YAML frontmatter 中輸出 category 和 tags
-- **語義理解**: OpenAI 閱讀完整內容後判斷，準確度遠高於關鍵字匹配
+- **語義理解**: OpenAI 閱讀點子段落後判斷，準確度遠高於關鍵字匹配
 
 ### 錯誤處理
 

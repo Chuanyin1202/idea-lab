@@ -28,7 +28,7 @@ except ImportError:
     pass  # 如果沒有安裝 python-dotenv，繼續執行（使用系統環境變數）
 
 # 需要安裝的套件：
-# pip install google-auth google-auth-oauthlib google-auth-httplib2 google-api-python-client openai python-dotenv requests beautifulsoup4 lxml
+# pip install google-auth google-auth-oauthlib google-auth-httplib2 google-api-python-client openai python-dotenv beautifulsoup4 lxml
 
 try:
     from google.auth.transport.requests import Request
@@ -37,7 +37,6 @@ try:
     from googleapiclient.discovery import build
     from googleapiclient.errors import HttpError
     import openai
-    import requests
     from bs4 import BeautifulSoup
 except ImportError as e:
     print(f"❌ 缺少必要套件: {e}")
@@ -304,76 +303,14 @@ def extract_email_body(payload) -> str:
     return body.strip()
 
 
-def fetch_ideabrowser_daily_idea(timeout: int = 15) -> Optional[str]:
-    """
-    直接抓取 IdeaBrowser 首頁的當天 featured idea
-
-    Args:
-        timeout: 請求超時時間（秒）
-
-    Returns:
-        首頁完整內容或 None
-    """
-    url = "https://www.ideabrowser.com/"
-
-    try:
-        log(f"🌐 抓取 IdeaBrowser 首頁: {url}")
-
-        headers = {
-            'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'
-        }
-
-        response = requests.get(url, headers=headers, timeout=timeout)
-        response.raise_for_status()
-
-        soup = BeautifulSoup(response.content, 'lxml')
-
-        # 移除 script 和 style 標籤
-        for script in soup(['script', 'style', 'nav', 'footer', 'header']):
-            script.decompose()
-
-        # 提取主要內容
-        # IdeaBrowser 使用 id="main-wrapper" 或 id="first-section"
-        main_content = (
-            soup.find('div', id='main-wrapper') or
-            soup.find('div', id='first-section') or
-            soup.find('article') or
-            soup.find('main') or
-            soup.find('div', class_=re.compile(r'content|article|post|idea', re.I))
-        )
-
-        if main_content:
-            text = main_content.get_text(separator='\n', strip=True)
-        else:
-            # 降級為整個 body
-            text = soup.body.get_text(separator='\n', strip=True) if soup.body else soup.get_text(separator='\n', strip=True)
-
-        # 清理多餘空行
-        text = re.sub(r'\n\s*\n+', '\n\n', text)
-
-        log(f"✅ 抓取成功 (長度: {len(text)} 字元)")
-        return text
-
-    except requests.Timeout:
-        log(f"⚠️  請求超時 ({timeout}秒)")
-        return None
-    except requests.RequestException as e:
-        log(f"⚠️  網路請求失敗: {e}")
-        return None
-    except Exception as e:
-        log(f"⚠️  解析網頁失敗: {e}")
-        return None
-
-
 # ==================== OpenAI API ====================
 
-def generate_prd_with_openai(email_summary: str, full_analysis: Optional[str] = None, retry: int = 0) -> Optional[str]:
+def generate_prd_with_openai(email_summary: str, retry: int = 0) -> Optional[str]:
     """
     使用 OpenAI gpt-4o-mini 生成 PRD
 
     Args:
         email_summary: 從 email 提取的摘要內容
-        full_analysis: 從網頁抓取的完整分析（可選）
         retry: 當前重試次數
 
     Returns:
@@ -386,18 +323,7 @@ def generate_prd_with_openai(email_summary: str, full_analysis: Optional[str] = 
 
     client = openai.OpenAI(api_key=api_key)
 
-    # 組合內容
-    if full_analysis:
-        idea_content = f"""**Email 摘要**:
-{email_summary}
-
----
-
-**完整分析**:
-{full_analysis}
-"""
-    else:
-        idea_content = email_summary
+    idea_content = email_summary
 
     prompt = f"""你是一位資深產品經理。
 
@@ -435,7 +361,6 @@ tags: [2-5個標籤，描述產品屬性，例如: ai, automation, b2b, mobile, 
 - 內容具體、可執行
 - MVP Scope 要明確區分 Must-have 和 Nice-to-have
 - System Architecture 要包含技術棧建議
-- 如果提供了完整分析，請充分利用其中的市場洞察、競品分析、技術建議等資訊
 - category 和 tags 要準確反映產品的核心屬性
 
 ---
@@ -471,7 +396,7 @@ tags: [2-5個標籤，描述產品屬性，例如: ai, automation, b2b, mobile, 
         if retry < MAX_RETRIES_OPENAI:
             log(f"   {RETRY_DELAY} 秒後重試...")
             time.sleep(RETRY_DELAY)
-            return generate_prd_with_openai(email_summary, full_analysis, retry + 1)
+            return generate_prd_with_openai(email_summary, retry + 1)
         return None
 
     except openai.APIError as e:
@@ -479,7 +404,7 @@ tags: [2-5個標籤，描述產品屬性，例如: ai, automation, b2b, mobile, 
         if retry < MAX_RETRIES_OPENAI:
             log(f"   {RETRY_DELAY} 秒後重試...")
             time.sleep(RETRY_DELAY)
-            return generate_prd_with_openai(email_summary, full_analysis, retry + 1)
+            return generate_prd_with_openai(email_summary, retry + 1)
         return None
 
     except Exception as e:
@@ -717,12 +642,9 @@ def main():
             continue
         has_idea = True
 
-        # 不抓首頁：首頁的點子不一定是這封信的點子，混進來會寫錯主題
-        full_analysis = None
-
         idea_text = ("（以下開頭「IDEA OF THE DAY」之後的第一個點子就是要寫 PRD 的對象；"
                      "後面若出現其他新聞、趨勢或工具段落，請忽略）\n\n" + section)
-        prd = generate_prd_with_openai(idea_text, full_analysis)
+        prd = generate_prd_with_openai(idea_text)
         if not prd:
             log("❌ PRD 生成失敗")
             failures += 1

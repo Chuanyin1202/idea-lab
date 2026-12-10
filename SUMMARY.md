@@ -381,3 +381,4 @@
 | 2026-12-06 | [Instant Quote Button](ideas/2026-12-06-instant-quote-button/PRD.md) | saas | automation, b2b, manufacturing, pricing |
 | 2026-12-07 | [Will It Fit](ideas/2026-12-07-will-it-fit/PRD.md) | marketplace | furniture, logistics, automation, b2c |
 | 2026-12-08 | [AI Support Bot Auditor](ideas/2026-12-08-ai-support-bot-auditor/PRD.md) | saas | ai, automation, b2b, analytics |
+| 2026-12-09 | [MachineShopOS](ideas/2026-12-09-machineshopos/PRD.md) | saas | manufacturing, maintenance, ai, productivity |

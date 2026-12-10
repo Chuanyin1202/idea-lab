@@ -49,7 +49,9 @@ jobs:
           cd ${{ github.workspace }}
           python scripts/ingest_idea.py --env
 
+      # 前一步部分失敗時，已寫好的點子仍要提交，不然會整輪遺失
       - name: Commit and push if changed
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

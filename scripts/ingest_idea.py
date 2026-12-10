@@ -52,7 +52,11 @@ TZ_TAIPEI = timezone(timedelta(hours=8))
 
 GMAIL_SCOPES = ['https://www.googleapis.com/auth/gmail.readonly']
 IDEABROWSER_FROM = 'notifications@mail.ideabrowser.com'
-IDEABROWSER_SUBJECT = 'Idea of the Day'
+# 2026-07-28 起信件標題不再固定含 "Idea of the Day"，改用內文的段落標記辨識
+IOTD_MARKER = re.compile(r'IDEA OF THE DAY', re.IGNORECASE)
+IOTD_FOOTER = re.compile(r"You['’]?re receiving this email", re.IGNORECASE)
+READ_ONLINE_DATE = re.compile(r'ideabrowser\.com/emails/(\d{4}-\d{2}-\d{2})')
+DAILY_LOOKBACK_DAYS = 3
 
 # 檔案路徑
 SCRIPT_DIR = Path(__file__).parent
@@ -211,106 +215,92 @@ def get_gmail_service(use_env: bool = False, force_reauth: bool = False):
 
 # ==================== Gmail API 搜尋 ====================
 
-def search_ideabrowser_email(service, days_ago: int = 1) -> Optional[Dict[str, Any]]:
+def list_ideabrowser_message_ids(service, after_date: str, before_date: Optional[str] = None) -> list:
     """
-    搜尋 IdeaBrowser 信件
+    列出寄件者為 IdeaBrowser 的信件 ID（舊到新）
 
     Args:
-        service: Gmail API service
-        days_ago: 搜尋幾天前的信件
-
-    Returns:
-        信件內容 dict 或 None
+        after_date: YYYY/MM/DD
+        before_date: YYYY/MM/DD（不含當天），可省略
     """
-    try:
-        # 建立搜尋條件（使用台灣時區）
-        after_date = (datetime.now(TZ_TAIPEI) - timedelta(days=days_ago)).strftime("%Y/%m/%d")
-        query = f'from:{IDEABROWSER_FROM} subject:"{IDEABROWSER_SUBJECT}" after:{after_date}'
+    query = f'from:{IDEABROWSER_FROM} after:{after_date}'
+    if before_date:
+        query += f' before:{before_date}'
+    log(f"🔍 搜尋條件: {query}")
 
-        log(f"🔍 搜尋條件: {query}")
-
-        # 搜尋信件
+    ids, page_token = [], None
+    while True:
         results = service.users().messages().list(
-            userId='me',
-            q=query,
-            maxResults=1
+            userId='me', q=query, pageToken=page_token, maxResults=200
         ).execute()
+        ids += [m['id'] for m in results.get('messages', [])]
+        page_token = results.get('nextPageToken')
+        if not page_token:
+            break
 
-        messages = results.get('messages', [])
+    ids.reverse()  # Gmail 回傳新到舊，改成舊到新
+    log(f"📬 找到 {len(ids)} 封信")
+    return ids
 
-        if not messages:
-            log(f"📭 找不到符合條件的信件")
-            return None
 
-        # 取得完整信件內容
-        msg_id = messages[0]['id']
-        message = service.users().messages().get(
-            userId='me',
-            id=msg_id,
-            format='full'
-        ).execute()
+def fetch_email(service, msg_id: str) -> Optional[Dict[str, Any]]:
+    """取得單封信件內容與發刊日期"""
+    message = service.users().messages().get(userId='me', id=msg_id, format='full').execute()
+    payload = message['payload']
+    headers = {h['name']: h['value'] for h in payload['headers']}
+    body = extract_email_body(payload)
 
-        log(f"📧 找到信件 ID: {msg_id}")
+    # 發刊日期：優先用「Read online」網址裡的日期，否則用收信時間（UTC）
+    m = READ_ONLINE_DATE.search(body)
+    if m:
+        issue_date = m.group(1)
+    else:
+        issue_date = datetime.fromtimestamp(int(message['internalDate']) / 1000, timezone.utc).strftime("%Y-%m-%d")
 
-        # 解析信件
-        payload = message['payload']
-        headers = {h['name']: h['value'] for h in payload['headers']}
+    log(f"📧 {issue_date} | {headers.get('Subject', '')}")
+    return {
+        'subject': headers.get('Subject', ''),
+        'from': headers.get('From', ''),
+        'date': headers.get('Date', ''),
+        'issue_date': issue_date,
+        'body': body,
+        'message_id': msg_id,
+    }
 
-        subject = headers.get('Subject', '')
-        from_email = headers.get('From', '')
-        date = headers.get('Date', '')
 
-        log(f"   主旨: {subject}")
-        log(f"   寄件者: {from_email}")
-        log(f"   日期: {date}")
-
-        # 取得信件內容（支援 plain text 和 HTML）
-        body = extract_email_body(payload)
-
-        if not body:
-            log("⚠️  無法解析信件內容")
-            return None
-
-        return {
-            'subject': subject,
-            'from': from_email,
-            'date': date,
-            'body': body,
-            'message_id': msg_id
-        }
-
-    except HttpError as e:
-        log(f"❌ Gmail API 錯誤: {e}")
+def extract_iotd_section(body: str) -> Optional[str]:
+    """
+    取出「IDEA OF THE DAY」段落到頁尾之間的內容
+    新版信件前面還有新聞、工具等段落，只留點子本身避免 PRD 寫錯主題
+    """
+    m = IOTD_MARKER.search(body)
+    if not m:
         return None
-    except Exception as e:
-        log(f"❌ 搜尋信件時發生錯誤: {e}")
-        return None
+    section = body[m.start():]
+    footer = IOTD_FOOTER.search(section)
+    if footer:
+        section = section[:footer.start()]
+    return section.strip()
 
 
 def extract_email_body(payload) -> str:
-    """從信件 payload 中提取內容"""
-    body = ""
+    """從信件 payload 中提取內容（遞迴處理巢狀 multipart，優先 plain text）"""
+    def find(part, mime):
+        if part.get('mimeType') == mime and part.get('body', {}).get('data'):
+            return base64.urlsafe_b64decode(part['body']['data']).decode('utf-8', 'ignore')
+        for sub in part.get('parts', []) or []:
+            found = find(sub, mime)
+            if found:
+                return found
+        return ''
 
-    # 單一 part（plain text）
-    if 'body' in payload and 'data' in payload['body']:
-        body = base64.urlsafe_b64decode(payload['body']['data']).decode('utf-8')
+    body = find(payload, 'text/plain')
+    if not body:
+        html = find(payload, 'text/html')
+        body = BeautifulSoup(html, 'lxml').get_text('\n') if html else ''
 
-    # 多 part（可能有 HTML 和 plain text）
-    elif 'parts' in payload:
-        for part in payload['parts']:
-            mime_type = part.get('mimeType', '')
-
-            # 優先使用 plain text
-            if mime_type == 'text/plain' and 'data' in part['body']:
-                body = base64.urlsafe_b64decode(part['body']['data']).decode('utf-8')
-                break
-
-            # 備用：使用 HTML（需要額外處理）
-            elif mime_type == 'text/html' and 'data' in part['body']:
-                html = base64.urlsafe_b64decode(part['body']['data']).decode('utf-8')
-                # 簡單的 HTML 轉純文字（可改用 BeautifulSoup）
-                body = re.sub(r'<[^>]+>', '', html)
-
+    # 去掉預覽文字用的零寬字元
+    body = re.sub(r'[\u200b-\u200f\u034f\u00ad\ufeff]', '', body)
     return body.strip()
 
 
@@ -533,6 +523,11 @@ def extract_metadata_from_content(content: str, email_data: Dict[str, Any]) -> D
             tags_list = re.findall(r'^\s*-\s*(.+)$', frontmatter, re.MULTILINE)
             if tags_list:
                 tags = [t.strip() for t in tags_list]
+            else:
+                # 也支援沒有方括號的 tags: a, b, c
+                plain_match = re.search(r'^tags:\s*(\S.*)$', frontmatter, re.MULTILINE)
+                if plain_match:
+                    tags = [t.strip().strip('"').strip("'") for t in plain_match.group(1).split(',') if t.strip()]
 
         log(f"📋 從 frontmatter 解析 metadata: title={title}, category={category}, tags={tags}")
 
@@ -558,7 +553,7 @@ def extract_metadata_from_content(content: str, email_data: Dict[str, Any]) -> D
         tags = ["mvp", "general"]
 
     return {
-        "date": today_str(),
+        "date": email_data['issue_date'],
         "title": title,
         "source": "ideabrowser",
         "email_id": email_data.get('message_id'),
@@ -566,6 +561,19 @@ def extract_metadata_from_content(content: str, email_data: Dict[str, Any]) -> D
         "tags": tags,
         "status": "new"
     }
+
+
+def processed_email_ids() -> set:
+    """從 ideas/*/meta.json 收集已處理過的信件 ID"""
+    ids = set()
+    for meta_path in (PROJECT_ROOT / 'ideas').glob('*/meta.json'):
+        try:
+            email_id = json.loads(meta_path.read_text(encoding='utf-8')).get('email_id')
+            if email_id:
+                ids.add(email_id)
+        except Exception:
+            pass
+    return ids
 
 
 def write_idea_files(prd: str, email_data: Dict[str, Any]) -> bool:
@@ -588,7 +596,7 @@ def write_idea_files(prd: str, email_data: Dict[str, Any]) -> bool:
         if os.path.exists(base_dir):
             log(f"⚠️  目錄已存在: {base_dir}")
             log(f"   跳過以避免覆蓋")
-            return False
+            return True
 
         ensure_dir(base_dir)
         log(f"📁 建立目錄: {base_dir}")
@@ -647,7 +655,11 @@ def main():
     parser.add_argument('--auth', action='store_true', help='執行 OAuth 授權流程')
     parser.add_argument('--reauth', action='store_true', help='強制重新授權')
     parser.add_argument('--env', action='store_true', help='從環境變數讀取憑證（GitHub Actions 模式）')
+    parser.add_argument('--since', help='補收此日期之後的信（YYYY/MM/DD）；不給則只看最近幾天')
+    parser.add_argument('--before', help='只收此日期之前的信（YYYY/MM/DD，不含當天）')
     args = parser.parse_args()
+
+    os.chdir(PROJECT_ROOT)  # ideas/ 與 SUMMARY.md 一律寫在專案根目錄
 
     log("=" * 60)
     log("🚀 IdeaBrowser Idea Ingestion Script")
@@ -666,21 +678,6 @@ def main():
             sys.exit(1)
         return
 
-    # 0. 檢查今天是否已經處理過（避免浪費 API 呼叫）
-    log("\n🔍 Step 0: 檢查今天是否已處理")
-    today = today_str()
-    ideas_dir = PROJECT_ROOT / "ideas"
-
-    if ideas_dir.exists():
-        existing = [d for d in ideas_dir.iterdir()
-                   if d.is_dir() and d.name.startswith(today + "-")]
-        if existing:
-            log(f"✅ 今天已處理過: {existing[0].name}")
-            log("   如需重新執行，請先刪除該資料夾")
-            sys.exit(0)
-
-    log("   未發現重複，繼續執行")
-
     # 1. 連接 Gmail API
     log("\n📬 Step 1: 連接 Gmail API")
     try:
@@ -689,46 +686,59 @@ def main():
         log(f"❌ 無法建立 Gmail service: {e}")
         sys.exit(1)
 
-    # 2. 搜尋今天的信件
+    # 2. 搜尋信件（只看寄件者，不看標題）
     log("\n📧 Step 2: 搜尋 IdeaBrowser 信件")
-    email_data = None
+    backfill = bool(args.since)
+    after_date = args.since or (datetime.now(timezone.utc) - timedelta(days=DAILY_LOOKBACK_DAYS)).strftime("%Y/%m/%d")
+    msg_ids = list_ideabrowser_message_ids(gmail_service, after_date, args.before)
 
-    # 嘗試搜尋今天和昨天的信件（處理時區問題）
-    for days_ago in [0, 1]:
-        email_data = search_ideabrowser_email(gmail_service, days_ago)
-        if email_data:
-            break
-
-    if not email_data:
-        log("\n❌ 找不到 IdeaBrowser 信件")
-        log("可能原因：")
-        log("  1. 今天還沒收到信")
-        log("  2. 信件主旨或寄件者不符")
-        log("  3. Gmail API 權限不足")
-        sys.exit(0)  # 不算錯誤，只是沒有新 idea
-
-    # 3. 抓取 IdeaBrowser 首頁的完整內容
-    log("\n🌐 Step 3: 抓取 IdeaBrowser 首頁")
-    full_analysis = fetch_ideabrowser_daily_idea()
-
-    if not full_analysis:
-        log("   ⚠️  首頁抓取失敗，將只使用 email 摘要")
-
-    # 4. 生成 PRD
-    log("\n🤖 Step 4: 使用 OpenAI 生成 PRD")
-    prd = generate_prd_with_openai(email_data['body'], full_analysis)
-
-    if not prd:
-        log("\n❌ PRD 生成失敗")
+    if not msg_ids:
+        # 連續幾天都沒信，代表來源斷了，讓排程失敗才會有人收到通知
+        log(f"\n❌ {after_date} 之後找不到任何 IdeaBrowser 信件，請確認訂閱或寄件者是否改變")
         sys.exit(1)
 
-    # 5. 寫入檔案
-    log("\n💾 Step 5: 寫入檔案")
-    success = write_idea_files(prd, email_data)
+    done = processed_email_ids()
+    pending = [i for i in msg_ids if i not in done]
+    log(f"   已收錄 {len(msg_ids) - len(pending)} 封，待處理 {len(pending)} 封")
 
-    if not success:
-        log("\n⚠️  檔案寫入失敗或已存在")
-        sys.exit(0)
+    failures = 0
+    has_idea = len(msg_ids) > len(pending)  # 已收錄過的信都有點子段落
+    for msg_id in pending:
+        try:
+            email_data = fetch_email(gmail_service, msg_id)
+        except Exception as e:
+            log(f"❌ 讀取信件失敗 {msg_id}: {e}")
+            failures += 1
+            continue
+
+        section = extract_iotd_section(email_data['body'])
+        if not section:
+            # 偶爾的公告信沒有點子段落，不算失敗；整段期間都沒有才報錯（見迴圈後）
+            log(f"⚠️  信件內找不到「IDEA OF THE DAY」段落，略過: {email_data['subject']}")
+            continue
+        has_idea = True
+
+        # 首頁只有當天一個點子：補舊信或一次處理多封時不抓，避免把不同點子混進 PRD
+        full_analysis = fetch_ideabrowser_daily_idea() if (not backfill and len(pending) == 1) else None
+
+        idea_text = ("（以下開頭「IDEA OF THE DAY」之後的第一個點子就是要寫 PRD 的對象；"
+                     "後面若出現其他新聞、趨勢或工具段落，請忽略）\n\n" + section)
+        prd = generate_prd_with_openai(idea_text, full_analysis)
+        if not prd:
+            log("❌ PRD 生成失敗")
+            failures += 1
+            continue
+
+        if not write_idea_files(prd, email_data):
+            failures += 1
+
+    if not has_idea:
+        log(f"\n❌ {after_date} 之後的信都找不到「IDEA OF THE DAY」段落，信件格式可能又改了")
+        sys.exit(1)
+
+    if failures:
+        log(f"\n❌ 有 {failures} 封處理失敗")
+        sys.exit(1)
 
     log("\n" + "=" * 60)
     log("✅ 完成！")

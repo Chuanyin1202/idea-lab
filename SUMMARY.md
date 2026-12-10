@@ -248,3 +248,136 @@
 | 2026-07-26 | [SafeRoom](ideas/2026-07-26-saferoom/PRD.md) | saas | ai, automation, development, security |
 | 2026-07-27 | [Lullalog](ideas/2026-07-27-lullalog/PRD.md) | healthtech | baby tracking, voice recognition, parenting, privacy, analytics |
 | 2026-07-28 | [Lullalog](ideas/2026-07-28-lullalog/PRD.md) | healthtech | baby, tracking, voice, automation, privacy |
+| 2026-07-28 | [ClientTrust](ideas/2026-07-28-clienttrust/PRD.md) | marketplace | freelancing, trust, reputation, b2b |
+| 2026-07-29 | [First Customer Agency](ideas/2026-07-29-first-customer-agency/PRD.md) | marketplace | customer acquisition, b2b, saas, automation |
+| 2026-07-30 | [Chatbot Improvement Agent](ideas/2026-07-30-chatbot-improvement-agent/PRD.md) | ai | chatbot, automation, b2b, analytics |
+| 2026-07-31 | [ExitReady](ideas/2026-07-31-exitready/PRD.md) | saas | ai, automation, b2b, exit-strategy |
+| 2026-08-01 | [Insurance Shop Agent](ideas/2026-08-01-insurance-shop-agent/PRD.md) | fintech | insurance, ai, marketplace, savings, automation |
+| 2026-08-02 | [Code Doctor](ideas/2026-08-02-code-doctor/PRD.md) | saas | code review, security, automation, b2b, productivity |
+| 2026-08-03 | [Circuit](ideas/2026-08-03-circuit/PRD.md) | marketplace | running, sports, community, events, analytics |
+| 2026-08-04 | [AI Black Box Recorder](ideas/2026-08-04-ai-black-box-recorder/PRD.md) | saas | ai, automation, security, compliance, monitoring |
+| 2026-08-05 | [Time & Tokens](ideas/2026-08-05-time-tokens/PRD.md) | saas | ai, legaltech, b2b, automation |
+| 2026-08-06 | [HairClinicAdvisor](ideas/2026-08-06-hairclinicadvisor/PRD.md) | healthtech | hairloss, marketplace, telehealth, affiliate, app |
+| 2026-08-07 | [Baby Benefits App](ideas/2026-08-07-baby-benefits-app/PRD.md) | fintech | parenting, savings, benefits, mobile, subscription |
+| 2026-08-08 | [Talk](ideas/2026-08-08-talk/PRD.md) | saas | voice, automation, productivity, ai |
+| 2026-08-09 | [ShortForm Drama Creator](ideas/2026-08-09-shortform-drama-creator/PRD.md) | entertainment | drama, ai, production, marketplace |
+| 2026-08-10 | [CallerID Pro](ideas/2026-08-10-callerid-pro/PRD.md) | saas | telecommunications, b2b, automation, analytics |
+| 2026-08-11 | [Bookkeeping Agent Service](ideas/2026-08-11-bookkeeping-agent-service/PRD.md) | saas | bookkeeping, automation, b2b, finance |
+| 2026-08-12 | [AI Agent Owner's Manual](ideas/2026-08-12-ai-agent-owner-s-manual/PRD.md) | saas | ai, documentation, b2b, security |
+| 2026-08-13 | [Fish Tank Movers](ideas/2026-08-13-fish-tank-movers/PRD.md) | logistics | pet care, transportation, b2c, service |
+| 2026-08-14 | [Your College Mom](ideas/2026-08-14-your-college-mom/PRD.md) | marketplace | community, service, college, local, support |
+| 2026-08-15 | [Kei Truck Hub](ideas/2026-08-15-kei-truck-hub/PRD.md) | marketplace | automotive, logistics, b2c, compliance |
+| 2026-08-16 | [GraveBroker](ideas/2026-08-16-gravebroker/PRD.md) | marketplace | burial, real-estate, b2c, transactions |
+| 2026-08-17 | [Plan B for Business Loans](ideas/2026-08-17-plan-b-for-business-loans/PRD.md) | fintech | loans, smallbusiness, ai, automation |
+| 2026-08-18 | [DairyProfit](ideas/2026-08-18-dairyprofit/PRD.md) | saas | analytics, agriculture, b2b, automation |
+| 2026-08-19 | [Simulated Secret Shopper](ideas/2026-08-19-simulated-secret-shopper/PRD.md) | marketplace | ai, automation, e-commerce, analytics |
+| 2026-08-20 | [PetSearch](ideas/2026-08-20-petsearch/PRD.md) | marketplace | pets, drone, local services, community |
+| 2026-08-21 | [Windows Product Hunt](ideas/2026-08-21-windows-product-hunt/PRD.md) | marketplace | windows, software, productivity, indie, recommendations |
+| 2026-08-22 | [MemoryBook](ideas/2026-08-22-memorybook/PRD.md) | social | chat, memory, printing, ai |
+| 2026-08-23 | [AI Hiring Assistant](ideas/2026-08-23-ai-hiring-assistant/PRD.md) | saas | ai, automation, smallbusiness, productivity |
+| 2026-08-24 | [Remote Operator Staffing](ideas/2026-08-24-remote-operator-staffing/PRD.md) | marketplace | construction, staffing, remote, b2b, automation |
+| 2026-08-25 | [AI Launch Service](ideas/2026-08-25-ai-launch-service/PRD.md) | saas | ai, automation, b2b, service |
+| 2026-08-26 | [JobOfferCoach](ideas/2026-08-26-joboffercoach/PRD.md) | saas | job negotiation, coaching, professional services, marketplace |
+| 2026-08-27 | [CrowdLaunch](ideas/2026-08-27-crowdlaunch/PRD.md) | marketplace | experiential, marketing, events, crowd management |
+| 2026-08-28 | [Shopify Wholesale Setup App](ideas/2026-08-28-shopify-wholesale-setup-app/PRD.md) | saas | shopify, b2b, automation, ecommerce, productivity |
+| 2026-08-29 | [RoyaltyFinder](ideas/2026-08-29-royaltyfinder/PRD.md) | fintech | royalties, ai, marketplace, b2b, automation |
+| 2026-08-30 | [NightBot](ideas/2026-08-30-nightbot/PRD.md) | logistics | robotics, b2b, automation, support, saas |
+| 2026-08-31 | [AI Receptionist](ideas/2026-08-31-ai-receptionist/PRD.md) | saas | ai, automation, b2b, voice |
+| 2026-09-01 | [Freelance AI Recommender](ideas/2026-09-01-freelance-ai-recommender/PRD.md) | marketplace | ai, freelancers, recommendations, automation |
+| 2026-09-02 | [RefundDesk](ideas/2026-09-02-refunddesk/PRD.md) | saas | automation, b2b, contractors, lead-management |
+| 2026-09-03 | [ViralPostBoost](ideas/2026-09-03-viralpostboost/PRD.md) | marketplace | social, marketing, content, automation |
+| 2026-09-04 | [Autograph Flipper](ideas/2026-09-04-autograph-flipper/PRD.md) | marketplace | collectibles, auction, mobile, b2c |
+| 2026-09-05 | [Insurance Filing Assistant](ideas/2026-09-05-insurance-filing-assistant/PRD.md) | healthtech | ai, automation, b2b, productivity |
+| 2026-09-06 | [Make it Pop!](ideas/2026-09-06-make-it-pop/PRD.md) | saas | ai, design, productivity, b2b |
+| 2026-09-07 | [Instrument Plugin Marketplace](ideas/2026-09-07-instrument-plugin-marketplace/PRD.md) | marketplace | music, plugins, royalty, digital, marketplace |
+| 2026-09-08 | [International School Platform](ideas/2026-09-08-international-school-platform/PRD.md) | edtech | online-learning, marketplace, multilingual, affiliate, courses |
+| 2026-09-09 | [HobbyBox](ideas/2026-09-09-hobbybox/PRD.md) | marketplace | rental, hobbies, subscription, e-commerce |
+| 2026-09-10 | [DataBridge](ideas/2026-09-10-databridge/PRD.md) | marketplace | data, ai, b2b, analytics |
+| 2026-09-11 | [Family Brand Hub](ideas/2026-09-11-family-brand-hub/PRD.md) | marketplace | food, family, startup, branding, cpg |
+| 2026-09-12 | [AI Voice Fixer](ideas/2026-09-12-ai-voice-fixer/PRD.md) | saas | ai, automation, b2b, productivity |
+| 2026-09-13 | [Social Screen](ideas/2026-09-13-social-screen/PRD.md) | saas | social, screening, hr, automation |
+| 2026-09-14 | [Real SOPs](ideas/2026-09-14-real-sops/PRD.md) | saas | automation, b2b, productivity, analytics |
+| 2026-09-15 | [Human Verified Stock Video Library](ideas/2026-09-15-human-verified-stock-video-library/PRD.md) | marketplace | video, content, verification, b2b |
+| 2026-09-16 | [CameraGear Marketplace](ideas/2026-09-16-cameragear-marketplace/PRD.md) | marketplace | camera, rental, e-commerce, b2c, ai |
+| 2026-09-17 | [Daily Health Decision](ideas/2026-09-17-daily-health-decision/PRD.md) | healthtech | ai, sms, wellness, personalization |
+| 2026-09-18 | [GameNight](ideas/2026-09-18-gamenight/PRD.md) | social | dating, boardgames, community, matchmaking |
+| 2026-09-19 | [Stargazing Box](ideas/2026-09-19-stargazing-box/PRD.md) | marketplace | travel, tourism, darksky, Airbnb, experience |
+| 2026-09-20 | [Retirement Relationship Advisor](ideas/2026-09-20-retirement-relationship-advisor/PRD.md) | healthtech | couples, retirement, relationship, planning, app |
+| 2026-09-21 | [Spin-to-Win Game Builder](ideas/2026-09-21-spin-to-win-game-builder/PRD.md) | saas | gaming, conversion, lead-capture, small-business, marketing |
+| 2026-09-22 | [Totaled Car Payout Saver](ideas/2026-09-22-totaled-car-payout-saver/PRD.md) | fintech | insurance, automation, b2c, valuation |
+| 2026-09-23 | [Indie App Growth Network](ideas/2026-09-23-indie-app-growth-network/PRD.md) | marketplace | indie, apps, growth, marketing, community |
+| 2026-09-24 | [Publisher File Converter](ideas/2026-09-24-publisher-file-converter/PRD.md) | saas | conversion, productivity, b2b, file-management |
+| 2026-09-25 | [Training Data Directory for Robots](ideas/2026-09-25-training-data-directory-for-robots/PRD.md) | marketplace | data, robotics, b2b, automation |
+| 2026-09-26 | [DiamondVerifier](ideas/2026-09-26-diamondverifier/PRD.md) | marketplace | authentication, b2c, ecommerce, jewelry |
+| 2026-09-27 | [VideoSalesLink](ideas/2026-09-27-videosaleslink/PRD.md) | saas | analytics, real-estate, b2b, automation |
+| 2026-09-28 | [TitleService](ideas/2026-09-28-titleservice/PRD.md) | saas | automotive, compliance, b2b, digitalization |
+| 2026-09-29 | [Student Loan Resource Hub](ideas/2026-09-29-student-loan-resource-hub/PRD.md) | fintech | student loans, resources, education, automation, b2c |
+| 2026-09-30 | [Vet Compliance Assistant](ideas/2026-09-30-vet-compliance-assistant/PRD.md) | saas | ai, veterinary, compliance, automation |
+| 2026-10-01 | [Freelance Tax Rescue](ideas/2026-10-01-freelance-tax-rescue/PRD.md) | fintech | tax, freelancers, accounting, automation |
+| 2026-10-02 | [Hairstylist Referral Network](ideas/2026-10-02-hairstylist-referral-network/PRD.md) | marketplace | referral, hairstylist, retirement, commission, networking |
+| 2026-10-03 | [Business Valuation Hub](ideas/2026-10-03-business-valuation-hub/PRD.md) | marketplace | valuation, brokerage, smallbusiness, automation |
+| 2026-10-04 | [Run for Good](ideas/2026-10-04-run-for-good/PRD.md) | marketplace | charity, running, fundraising, sports |
+| 2026-10-05 | [Camp Sign-Up Assistant](ideas/2026-10-05-camp-sign-up-assistant/PRD.md) | saas | automation, b2c, parenting, ai |
+| 2026-10-06 | [Personal Agent for Food Brands](ideas/2026-10-06-personal-agent-for-food-brands/PRD.md) | marketplace | foodtech, smallbusiness, automation, b2b |
+| 2026-10-07 | [HOA ChatGPT](ideas/2026-10-07-hoa-chatgpt/PRD.md) | saas | ai, automation, community, productivity |
+| 2026-10-08 | [EV Broker](ideas/2026-10-08-ev-broker/PRD.md) | marketplace | ev, automotive, brokerage, marketplace, saas |
+| 2026-10-09 | [Foldable App Audit](ideas/2026-10-09-foldable-app-audit/PRD.md) | saas | audit, mobile, productivity, app, design |
+| 2026-10-10 | [Estate Sale Planner](ideas/2026-10-10-estate-sale-planner/PRD.md) | marketplace | ai, automation, mobile, family, estate |
+| 2026-10-11 | [Haunted Escape Room](ideas/2026-10-11-haunted-escape-room/PRD.md) | entertainment | ai, mobile, gaming, experience |
+| 2026-10-12 | [Refund Chaser](ideas/2026-10-12-refund-chaser/PRD.md) | marketplace | automation, b2b, e-commerce |
+| 2026-10-13 | [GameReviewPro](ideas/2026-10-13-gamereviewpro/PRD.md) | marketplace | gaming, ai, automation, b2b |
+| 2026-10-14 | [Social Security Agent](ideas/2026-10-14-social-security-agent/PRD.md) | saas | ai, automation, caregiving, productivity |
+| 2026-10-16 | [QA Agent for E-commerce Bots](ideas/2026-10-16-qa-agent-for-e-commerce-bots/PRD.md) | saas | qa, ecommerce, automation, b2b |
+| 2026-10-17 | [Last Minute Gift Marketplace](ideas/2026-10-17-last-minute-gift-marketplace/PRD.md) | marketplace | local, gifts, delivery, e-commerce |
+| 2026-10-18 | [Job Simulator](ideas/2026-10-18-job-simulator/PRD.md) | edtech | career, education, marketplace, experiential learning, apprenticeships |
+| 2026-10-19 | [InvoiceAgent](ideas/2026-10-19-invoiceagent/PRD.md) | saas | automation, b2b, finance |
+| 2026-10-20 | [Funeral Assistant Agent](ideas/2026-10-20-funeral-assistant-agent/PRD.md) | saas | automation, b2b, productivity, healthcare |
+| 2026-10-21 | [MuseumQuest](ideas/2026-10-21-museumquest/PRD.md) | edtech | gaming, museum, mobile, education, experience |
+| 2026-10-22 | [Price Insight](ideas/2026-10-22-price-insight/PRD.md) | saas | ai, pricing, analytics, b2b, automation |
+| 2026-10-23 | [DockWait](ideas/2026-10-23-dockwait/PRD.md) | logistics | automation, b2b, ai, claims, trucking |
+| 2026-10-24 | [Profit Checker](ideas/2026-10-24-profit-checker/PRD.md) | fintech | ai, automation, b2b, marketplace |
+| 2026-10-25 | [Viral Sports League](ideas/2026-10-25-viral-sports-league/PRD.md) | marketplace | sports, youth, community, sponsorship |
+| 2026-10-26 | [CardShopAI](ideas/2026-10-26-cardshopai/PRD.md) | marketplace | ai, cardgames, ecommerce, automation |
+| 2026-10-27 | [CityBidAI](ideas/2026-10-27-citybidai/PRD.md) | saas | ai, automation, b2b, productivity |
+| 2026-10-28 | [Food Truck AI Advisor](ideas/2026-10-28-food-truck-ai-advisor/PRD.md) | saas | ai, foodtech, automation, b2b, mobile |
+| 2026-10-29 | [AI Tool Safety Checker](ideas/2026-10-29-ai-tool-safety-checker/PRD.md) | saas | ai, automation, b2b, productivity |
+| 2026-10-30 | [BusinessBuddy](ideas/2026-10-30-businessbuddy/PRD.md) | saas | ai, automation, b2b, productivity |
+| 2026-10-31 | [Therapist Ghost Listing Watchdog](ideas/2026-10-31-therapist-ghost-listing-watchdog/PRD.md) | saas | healthtech, automation, b2b, monitoring |
+| 2026-11-01 | [AI Ad Tracker](ideas/2026-11-01-ai-ad-tracker/PRD.md) | saas | advertising, analytics, b2b, automation |
+| 2026-11-02 | [WorkProof](ideas/2026-11-02-workproof/PRD.md) | saas | resume, verification, automation, developer, productivity |
+| 2026-11-03 | [CostTracker](ideas/2026-11-03-costtracker/PRD.md) | saas | cost-tracking, automation, b2b, analytics |
+| 2026-11-04 | [TextWaitlist](ideas/2026-11-04-textwaitlist/PRD.md) | saas | crm, automation, b2b, marketplace |
+| 2026-11-05 | [Patient Data Compliance Checker](ideas/2026-11-05-patient-data-compliance-checker/PRD.md) | healthtech | data privacy, compliance, saas, healthcare, automation |
+| 2026-11-06 | [ScenarioSpeak](ideas/2026-11-06-scenariospeak/PRD.md) | edtech | language, mobile, education, ai, productivity |
+| 2026-11-07 | [Creator Vault](ideas/2026-11-07-creator-vault/PRD.md) | saas | backup, content, creators, social media, data protection |
+| 2026-11-08 | [GearAdvisorBot](ideas/2026-11-08-gearadvisorbot/PRD.md) | marketplace | automation, community, bot, recommendations |
+| 2026-11-09 | [Handmade Proof](ideas/2026-11-09-handmade-proof/PRD.md) | marketplace | handmade, verification, qr-code, mobile, ecommerce |
+| 2026-11-10 | [FeatureFund](ideas/2026-11-10-featurefund/PRD.md) | marketplace | crowdfunding, software, b2b, collaboration |
+| 2026-11-11 | [CreatorTour](ideas/2026-11-11-creatortour/PRD.md) | marketplace | live events, creators, fan engagement, ticketing |
+| 2026-11-12 | [EventTracker](ideas/2026-11-12-eventtracker/PRD.md) | marketplace | event, tracking, b2b, mobile, analytics |
+| 2026-11-13 | [CleanReport](ideas/2026-11-13-cleanreport/PRD.md) | saas | automation, b2b, productivity, reporting |
+| 2026-11-14 | [Tax Tracker for Bettors](ideas/2026-11-14-tax-tracker-for-bettors/PRD.md) | fintech | tax, betting, mobile, analytics |
+| 2026-11-15 | [LawyerPriceCompare](ideas/2026-11-15-lawyerpricecompare/PRD.md) | marketplace | legal, pricing, b2c, saas |
+| 2026-11-16 | [Supplement Quality Checker](ideas/2026-11-16-supplement-quality-checker/PRD.md) | healthtech | quality assurance, mobile, b2c, automation |
+| 2026-11-17 | [AI Dental Software Audit](ideas/2026-11-17-ai-dental-software-audit/PRD.md) | healthtech | ai, automation, b2b, compliance |
+| 2026-11-18 | [AI Badge for Accounting Firms](ideas/2026-11-18-ai-badge-for-accounting-firms/PRD.md) | marketplace | ai, certification, b2b, accounting |
+| 2026-11-19 | [Podcast Ad Refresh Tool](ideas/2026-11-19-podcast-ad-refresh-tool/PRD.md) | marketplace | podcasting, advertising, automation, b2b |
+| 2026-11-20 | [ScanRestock](ideas/2026-11-20-scanrestock/PRD.md) | saas | inventory, automation, b2b, mobile |
+| 2026-11-21 | [LocalVote Tracker](ideas/2026-11-21-localvote-tracker/PRD.md) | civictech | engagement, community, transparency, notifications |
+| 2026-11-22 | [Hotel Gym Workout Rewriter](ideas/2026-11-22-hotel-gym-workout-rewriter/PRD.md) | fitness | mobile, saas, b2b, healthtech |
+| 2026-11-23 | [Family Game Show](ideas/2026-11-23-family-game-show/PRD.md) | entertainment | family, game, trivia, events, social |
+| 2026-11-24 | [SparePartFinder](ideas/2026-11-24-sparepartfinder/PRD.md) | marketplace | repair, automation, b2b, mobile |
+| 2026-11-25 | [Bowling Party Game App](ideas/2026-11-25-bowling-party-game-app/PRD.md) | entertainment | mobile, gaming, social, trivia |
+| 2026-11-26 | [MealPass](ideas/2026-11-26-mealpass/PRD.md) | marketplace | restaurant, subscription, analytics, b2b |
+| 2026-11-27 | [Vintage Outfit Finder](ideas/2026-11-27-vintage-outfit-finder/PRD.md) | marketplace | vintage, fashion, e-commerce, directory, secondhand |
+| 2026-11-28 | [ROI Scorecard](ideas/2026-11-28-roi-scorecard/PRD.md) | saas | analytics, b2b, marketing, automation |
+| 2026-11-29 | [DanceComp Music Manager](ideas/2026-11-29-dancecomp-music-manager/PRD.md) | saas | dance, competition, music, studio, management |
+| 2026-11-30 | [PhotoSaver](ideas/2026-11-30-photosaver/PRD.md) | saas | photo management, family, automation, cloud storage |
+| 2026-12-01 | [Family Documentary Maker](ideas/2026-12-01-family-documentary-maker/PRD.md) | entertainment | ai, video, b2c, family, storytelling |
+| 2026-12-02 | [LunchPreorder](ideas/2026-12-02-lunchpreorder/PRD.md) | marketplace | food, sports, mobile, family, convenience |
+| 2026-12-03 | [Bundle Checker](ideas/2026-12-03-bundle-checker/PRD.md) | marketplace | ecommerce, automation, b2b, compliance |
+| 2026-12-04 | [Meta App Rescue](ideas/2026-12-04-meta-app-rescue/PRD.md) | saas | app-review, automation, b2b, productivity |
+| 2026-12-05 | [Highlight Reel Maker](ideas/2026-12-05-highlight-reel-maker/PRD.md) | saas | sports, automation, b2b, video, recruitment |
+| 2026-12-06 | [Instant Quote Button](ideas/2026-12-06-instant-quote-button/PRD.md) | saas | automation, b2b, manufacturing, pricing |
+| 2026-12-07 | [Will It Fit](ideas/2026-12-07-will-it-fit/PRD.md) | marketplace | furniture, logistics, automation, b2c |
+| 2026-12-08 | [AI Support Bot Auditor](ideas/2026-12-08-ai-support-bot-auditor/PRD.md) | saas | ai, automation, b2b, analytics |

@@ -273,14 +273,14 @@ def extract_iotd_section(body: str) -> Optional[str]:
     取出「IDEA OF THE DAY」段落到頁尾之間的內容
     新版信件前面還有新聞、工具等段落，只留點子本身避免 PRD 寫錯主題
     """
+    # 先切掉頁尾：頁尾的訂閱說明也含 "Idea of the Day"，不能被當成點子段落
+    footer = IOTD_FOOTER.search(body)
+    if footer:
+        body = body[:footer.start()]
     m = IOTD_MARKER.search(body)
     if not m:
         return None
-    section = body[m.start():]
-    footer = IOTD_FOOTER.search(section)
-    if footer:
-        section = section[:footer.start()]
-    return section.strip()
+    return body[m.start():].strip()
 
 
 def extract_email_body(payload) -> str:
@@ -594,9 +594,9 @@ def write_idea_files(prd: str, email_data: Dict[str, Any]) -> bool:
 
         # 檢查是否已存在
         if os.path.exists(base_dir):
-            log(f"⚠️  目錄已存在: {base_dir}")
-            log(f"   跳過以避免覆蓋")
-            return True
+            # 同日同標題（例如更正重寄）：加上信件 ID 另存，確保這封信也有 meta.json 紀錄
+            base_dir = f"{base_dir}-{email_data['message_id'][:8]}"
+            log(f"⚠️  目錄已存在，改存到: {base_dir}")
 
         ensure_dir(base_dir)
         log(f"📁 建立目錄: {base_dir}")
@@ -688,7 +688,6 @@ def main():
 
     # 2. 搜尋信件（只看寄件者，不看標題）
     log("\n📧 Step 2: 搜尋 IdeaBrowser 信件")
-    backfill = bool(args.since)
     after_date = args.since or (datetime.now(timezone.utc) - timedelta(days=DAILY_LOOKBACK_DAYS)).strftime("%Y/%m/%d")
     msg_ids = list_ideabrowser_message_ids(gmail_service, after_date, args.before)
 
@@ -718,8 +717,8 @@ def main():
             continue
         has_idea = True
 
-        # 首頁只有當天一個點子：補舊信或一次處理多封時不抓，避免把不同點子混進 PRD
-        full_analysis = fetch_ideabrowser_daily_idea() if (not backfill and len(pending) == 1) else None
+        # 不抓首頁：首頁的點子不一定是這封信的點子，混進來會寫錯主題
+        full_analysis = None
 
         idea_text = ("（以下開頭「IDEA OF THE DAY」之後的第一個點子就是要寫 PRD 的對象；"
                      "後面若出現其他新聞、趨勢或工具段落，請忽略）\n\n" + section)

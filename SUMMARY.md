@@ -382,3 +382,4 @@
 | 2026-12-08 | [AI Support Bot Auditor](ideas/2026-12-08-ai-support-bot-auditor/PRD.md) | saas | ai, automation, b2b, analytics |
 | 2026-12-09 | [MachineShopOS](ideas/2026-12-09-machineshopos/PRD.md) | saas | manufacturing, maintenance, ai, productivity |
 | 2026-12-10 | [HVAC Audit Tool](ideas/2026-12-10-hvac-audit-tool/PRD.md) | saas | hvac, automation, b2b, analytics |
+| 2026-12-11 | [Hotel Renovation Prioritization Tool](ideas/2026-12-11-hotel-renovation-prioritization-tool/PRD.md) | saas | hotel, renovation, reviews, analytics, b2b |

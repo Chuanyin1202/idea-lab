@@ -384,3 +384,4 @@
 | 2026-12-10 | [HVAC Audit Tool](ideas/2026-12-10-hvac-audit-tool/PRD.md) | saas | hvac, automation, b2b, analytics |
 | 2026-12-11 | [Hotel Renovation Prioritization Tool](ideas/2026-12-11-hotel-renovation-prioritization-tool/PRD.md) | saas | hotel, renovation, reviews, analytics, b2b |
 | 2026-12-12 | [Apartment Buying Club](ideas/2026-12-12-apartment-buying-club/PRD.md) | marketplace | group-buying, community, savings, local-services |
+| 2026-12-13 | [Closed Restaurant Food Club](ideas/2026-12-13-closed-restaurant-food-club/PRD.md) | marketplace | food, subscription, community, local, restaurant |

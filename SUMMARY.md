@@ -386,3 +386,4 @@
 | 2026-12-12 | [Apartment Buying Club](ideas/2026-12-12-apartment-buying-club/PRD.md) | marketplace | group-buying, community, savings, local-services |
 | 2026-12-13 | [Closed Restaurant Food Club](ideas/2026-12-13-closed-restaurant-food-club/PRD.md) | marketplace | food, subscription, community, local, restaurant |
 | 2026-12-26 | [ScamGuard](ideas/2026-12-26-scamguard/PRD.md) | saas | ai, security, family, communication |
+| 2026-12-27 | [AI Audit Tool](ideas/2026-12-27-ai-audit-tool/PRD.md) | saas | ai, automation, b2b, analytics |

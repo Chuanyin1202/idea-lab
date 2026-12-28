@@ -387,3 +387,4 @@
 | 2026-12-13 | [Closed Restaurant Food Club](ideas/2026-12-13-closed-restaurant-food-club/PRD.md) | marketplace | food, subscription, community, local, restaurant |
 | 2026-12-26 | [ScamGuard](ideas/2026-12-26-scamguard/PRD.md) | saas | ai, security, family, communication |
 | 2026-12-27 | [AI Audit Tool](ideas/2026-12-27-ai-audit-tool/PRD.md) | saas | ai, automation, b2b, analytics |
+| 2026-12-28 | [GLP-1 Meal Planner](ideas/2026-12-28-glp-1-meal-planner/PRD.md) | healthtech | nutrition, meal-planning, healthcare, automation |

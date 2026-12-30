@@ -389,3 +389,4 @@
 | 2026-12-27 | [AI Audit Tool](ideas/2026-12-27-ai-audit-tool/PRD.md) | saas | ai, automation, b2b, analytics |
 | 2026-12-28 | [GLP-1 Meal Planner](ideas/2026-12-28-glp-1-meal-planner/PRD.md) | healthtech | nutrition, meal-planning, healthcare, automation |
 | 2026-12-29 | [Tradespeople Data Marketplace](ideas/2026-12-29-tradespeople-data-marketplace/PRD.md) | marketplace | data, robotics, trades, marketplace, subscription |
+| 2026-12-30 | [One-Click Key Rotator](ideas/2026-12-30-one-click-key-rotator/PRD.md) | saas | ai, security, automation, b2b |

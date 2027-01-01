@@ -391,3 +391,4 @@
 | 2026-12-29 | [Tradespeople Data Marketplace](ideas/2026-12-29-tradespeople-data-marketplace/PRD.md) | marketplace | data, robotics, trades, marketplace, subscription |
 | 2026-12-30 | [One-Click Key Rotator](ideas/2026-12-30-one-click-key-rotator/PRD.md) | saas | ai, security, automation, b2b |
 | 2026-12-31 | [RaceNight](ideas/2026-12-31-racenight/PRD.md) | marketplace | running, events, local, community, sports |
+| 2027-01-01 | [HobbyConnect](ideas/2027-01-01-hobbyconnect/PRD.md) | social | community, hobbies, events, networking |
